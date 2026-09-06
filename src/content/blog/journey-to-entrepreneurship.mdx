@@ -27,10 +27,6 @@ This is a summary of things I have learned about business as an entrepreneur/eng
 - Trust
 - Demand and Supply
 
-<MediaContainer
-  src="/portfolio/photos/photo1.jpg"
-  alt="Replace with a photo from your early building days"
-/>
 
 ## My Goal in persuing Entrepreneurship
 
@@ -52,9 +48,6 @@ Bellow are the 3 pieces of the entrepreneurship skill. There might be more in th
 - Marketing & Sales (Customer Acquisition)
 - Supply & Demand (Economy)
 
-I learned them in exactly that order — and I learned each one because the previous one wasn't enough.
-
-_Inspiration: frame this as three chapters of the same mistake — each time I thought I'd found "the answer," and each time reality showed me the next missing piece._
 
 ---
 
@@ -67,26 +60,14 @@ flowchart LR
     VP["<br/>VALUE PROPOSITION <br/><br/> "]
     CS["<br/>CUSTOMER SEGMENT <br/><br/> "]
 
-    A@{ shape: comment, label: "what value I provide?" }
-    B@{ shape: comment, label: "who do I provide my value?" }
+    A@{ shape: braces, label: "what value I provide?" }
+    B@{ shape: braces, label: "who do I provide my value?" }
 
     VP --> A
     CS --> B
 ```
 
 
-_Write about: which project this was, how many hours went into the canvas, how confident you felt._
-
-**The lie I believed:** _"If the value proposition is strong enough, customers will find it."_
-
-<MediaContainer
-  src="/portfolio/photos/photo2.jpg"
-  alt="Replace with a screenshot of one of your business model canvases"
-/>
-
-**The result:** the product was good. Nobody knew it existed. My projects never actually reached the customer segments I had so carefully described.
-
-_Inspiration: end this section with the exact moment you realized "good" and "known" are unrelated variables._
 
 ---
 
@@ -98,16 +79,28 @@ Funnel is a procces that has multiple steps that ends up with a conversion.
 But it can be any user journey with steps.
 
 ```text
+
+
    Awareness   ██████████████████████   1000
    Interest    ████████████              420
    Desire      ████                      110
    Action      █                          12
+
+
 ```
 
 
 > At the start of the journey you have **awareness** — people knowing that your product or service exists.
 
 > At the end of the journey you have **action** — people taking the desired step.
+
+```mermaid
+
+flowchart LR
+  A[Awareness] e1@==> B[Action]
+  e1@{ animate: true }
+```
+
 
 In between steps are useally there as a design. And at each step you lose some potential customers. In between steps are there because the subject is not ready to take the next step.
 
@@ -175,27 +168,6 @@ Everyone always have alternatives. You will always have competition. It is not i
 You will always have a supply limit. That will be your leverage. If supply is limited and demand is high, you can command a higher price.
 
 
-```text
-   PRICE = f(Demand, Scarcity)
-
-   Demand = 0  →  Price = 0     (no matter how good the product is)
-   Demand > 0, Supply → ∞  →  Price → cost
-   Demand > 0, Supply limited  →  Price → value
-```
-
-| Stage | What I optimized | What I was missing | Outcome |
-| --- | --- | --- | --- |
-| 1 | Product / value proposition | Distribution | Unseen |
-| 2 | Funnels / sales | Demand generation | Unbought |
-| 3 | Demand & supply | — | _You fill this in_ |
-
-_Write about: what "systematic demand" concretely looks like for you now — a repeatable trigger, a positioning shift, a scarcity mechanic, a category you create rather than compete in._
-
-<MediaContainer
-  src="/portfolio/photos/photo3.jpg"
-  alt="Replace with something representing your current work"
-/>
-
 ---
 ## Chapter 4 — Leverage(Power)
 
@@ -242,6 +214,5 @@ But basicaly every intraction you have with high worth individuals is in your ad
 ---
 
 
-_Close with what you're building next, and an invitation for the reader to reach out._
 
 Right now I am focused on building **Beysco** (Technology and Integration Services)and **Has Erkek** (Men's Watch Ecommerce).
