@@ -6,6 +6,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import remarkGfm from 'remark-gfm';
 import rehypePrettyCode from 'rehype-pretty-code';
+import rehypeMermaid from 'rehype-mermaid'; // Eklenti importu doğru
 import { remarkCodeMeta } from './src/lib/remark-code-meta.ts';
 import { CONFIG } from './src/data/config.ts';
 
@@ -33,7 +34,7 @@ export default defineConfig({
     react(),
     mdx({
       remarkPlugins: [remarkGfm, remarkCodeMeta],
-      rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
+      rehypePlugins: [rehypeMermaid, [rehypePrettyCode, prettyCodeOptions]],
       syntaxHighlight: false,
     }),
     sitemap(),
@@ -42,6 +43,6 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     remarkPlugins: [remarkGfm, remarkCodeMeta],
-    rehypePlugins: [[rehypePrettyCode, prettyCodeOptions]],
+    rehypePlugins: [rehypeMermaid, [rehypePrettyCode, prettyCodeOptions]],
   },
 });
