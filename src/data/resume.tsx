@@ -125,19 +125,6 @@ export const DATA = {
   work: [
     {
       category: "Professional Experience",
-      company: "BEYSCO",
-      href: "https://beysco.com",
-      badges: ["CTO"],
-      location: "Ankara, Turkey",
-      title: "Chief Technology Officer",
-      logoUrl: "https://www.google.com/s2/favicons?domain=beysco.com&sz=128",
-      start: "2026",
-      end: undefined,
-      description:
-        "Leading the technology vision, product strategy, and engineering execution across the company’s product and platform roadmap.",
-    },
-    {
-      category: "Professional Experience",
       company: "Elfcan Tech",
       href: "https://elfcan.com",
       badges: ["AI Architecture"],
@@ -145,7 +132,7 @@ export const DATA = {
       title: "Lead AI & Software Architect",
       logoUrl: withBasePath("logos/ElfcanTechLogo.png"),
       start: "2025",
-      end: undefined,
+      end: "2026",
       description:
         "Built the digital infrastructure for the National Library project, created scalable backend systems, and led a team shipping AI-driven services and DevOps pipelines.",
     },
@@ -170,10 +157,10 @@ export const DATA = {
       location: "Ankara, Turkey",
       title: "Founder",
       logoUrl: "https://www.google.com/s2/favicons?domain=haserkek.com&sz=128",
-      start: "2026",
-      end: undefined,
+      start: "2025",
+      end: "2026",
       description:
-        "Founded and manages an e-commerce business focused on men’s watches, overseeing technical systems, digital marketing, and day-to-day operations.",
+        "Founded and managed an e-commerce business focused on men’s watches, overseeing technical systems, digital marketing, and day-to-day operations.",
     },
     {
       category: "Independent Ventures",
