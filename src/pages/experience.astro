@@ -1,0 +1,10 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import ExperiencePage from "@/components/ExperiencePage";
+import { DATA } from "@/data/resume";
+---
+
+<Layout title="Experience" description={DATA.sections.experience.text}>
+  <ExperiencePage client:only="react" />
+</Layout>

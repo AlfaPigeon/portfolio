@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { House, Library } from "lucide-react";
+import { BriefcaseBusiness, FolderGit2, House, Library, ShieldCheck } from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
 import { Typescript } from "@/components/ui/svgs/typescript";
@@ -9,7 +9,6 @@ import { Golang } from "@/components/ui/svgs/golang";
 import { Postgresql } from "@/components/ui/svgs/postgresql";
 import { Docker } from "@/components/ui/svgs/docker";
 import { Kubernetes } from "@/components/ui/svgs/kubernetes";
-import { Astro } from "@/components/ui/svgs/astro";
 import { Csharp } from "@/components/ui/svgs/csharp";
 
 type PortfolioLink = {
@@ -17,6 +16,33 @@ type PortfolioLink = {
   title?: string;
   icon?: React.ReactNode;
   href: string;
+};
+
+export type SecurityCve = {
+  id: string;
+  title: string;
+  vendor: string;
+  product: string;
+  affected?: string;
+  cwe?: string;
+  cweName?: string;
+  /** CVSS base score (0.0 - 10.0); severity color is derived from it. */
+  cvss: number;
+  vector?: string;
+  timeline?: { label: string; date: string }[];
+  href?: string;
+};
+
+export type SecurityCertification = {
+  name: string;
+  /** Short monogram shown on the badge, e.g. "OSCP". */
+  short: string;
+  issuer: string;
+  issuerLogoUrl?: string;
+  issued: string;
+  expires?: string;
+  credentialId?: string;
+  href?: string;
 };
 
 const BASE_PATH = import.meta.env.BASE_URL || "/";
@@ -33,37 +59,47 @@ export const DATA = {
   url: "https://alfapigeon.github.io/portfolio",
   location: "Ankara, Turkey",
   locationLink: "https://maps.google.com/?q=Ankara,Turkey",
-  description: "Engineer & Tech Entrepreneur.",
+  description: "Engineer building AI systems for Cyber Security.",
   summary:
-    "I enjoy generating new ideas, developing products, and creating technological solutions to real-world problems.",
+    "I'm an engineer with a wide range of technical experience: full-stack products, game development, DevOps, and above all AI, from building neural networks from scratch before the LLM era to architecting production AI services. Today I'm applying that experience to cyber security. I love to build, I love to exploit.",
   avatarUrl: withBasePath("profile-image.jpeg"),
   ogImage: withBasePath("profile-image.jpeg"),
   sections: {
-    about: { order: 1, enabled: true, heading: "About" },
-    work: { order: 2, enabled: true, heading: "Work Experience", presentLabel: "Present" },
-    education: { order: 3, enabled: true, heading: "Education" },
-    skills: { order: 4, enabled: true, heading: "Skills" },
+    about: { enabled: true, heading: "About" },
+    latest: { enabled: true, heading: "Latest" },
+    explore: { enabled: true, heading: "Explore" },
+    security: {
+      enabled: true,
+      label: "~/security",
+      heading: "Breaking things, responsibly",
+      text: "Building AI that hunts vulnerabilities, and disclosing what I find to the people who can fix it.",
+    },
+    experience: {
+      enabled: true,
+      label: "Experience",
+      heading: "Where I've built",
+      text: "From AI architecture and SaaS products to games, DevOps, and security: the roles, schools, and tools behind the work.",
+    },
+    work: { enabled: true, heading: "Work Experience", presentLabel: "Present" },
+    education: { enabled: true, heading: "Education" },
+    skills: { enabled: true, heading: "Skills" },
     projects: {
-      order: 5,
       enabled: true,
       label: "Projects",
       heading: "Selected builds",
       text: "I build products, AI systems, and game experiences with a focus on solving real problems.",
     },
     hackathons: {
-      order: 7,
       enabled: true,
       label: "Builds",
       heading: "I like shipping",
       text: "From AI products to game prototypes, I enjoy turning ideas into working systems quickly.",
     },
     photos: {
-      order: 6,
       enabled: true,
       heading: "Moments",
     },
     contact: {
-      order: 8,
       enabled: true,
       label: "Contact",
       heading: "Let’s build something useful",
@@ -88,41 +124,54 @@ export const DATA = {
     { name: "Python", icon: Python },
     { name: "C#", icon: Csharp },
     { name: "PostgreSQL", icon: Postgresql },
-    { name: "Unity3D", icon: Astro },
-    { name: "AI/ML", icon: NextjsIconDark },
+    { name: "Unity3D" },
+    { name: "AI/ML" },
     { name: "Docker", icon: Docker },
     { name: "DevOps", icon: Kubernetes },
   ],
   navbar: [
     { href: withBasePath(), icon: House, label: "Home" },
+    { href: withBasePath("security"), icon: ShieldCheck, label: "Security" },
+    { href: withBasePath("experience"), icon: BriefcaseBusiness, label: "Experience" },
+    { href: withBasePath("projects"), icon: FolderGit2, label: "Projects" },
     { href: withBasePath("blog"), icon: Library, label: "Blog" },
   ],
   contact: {
-    email: "oguz@beysco.com",
+    email: "oguzkaan.ozsoy@gmail.com",
     tel: "+90 535 559 50 19",
     social: {
       GitHub: {
         name: "GitHub",
         url: "https://github.com/AlfaPigeon",
         icon: Icons.github,
-        navbar: true,
       },
       Linktree: {
         name: "Linktree",
         url: "https://oguzkaan.carrd.co",
         icon: Icons.globe,
-        navbar: true,
       },
       email: {
         name: "Send Email",
-        url: "mailto:oguz@beysco.com",
+        url: "mailto:oguzkaan.ozsoy@gmail.com",
         icon: Icons.email,
-        navbar: false,
       },
     },
   },
 
   work: [
+    {
+      category: "Professional Experience",
+      company: "Confidential",
+      href: "",
+      badges: ["Cyber Security"],
+      location: "",
+      title: "Cyber Security Engineer",
+      logoUrl: "",
+      start: "2026",
+      end: undefined,
+      description:
+        "Working as a cyber security engineer, building AI systems for security. Company details are kept confidential.",
+    },
     {
       category: "Professional Experience",
       company: "Elfcan Tech",
@@ -148,19 +197,6 @@ export const DATA = {
       end: "2024",
       description:
         "Founded and led the internal PsyStorm Games studio, built mid-core casual adventure games, mentored developers, and managed product and marketing experiments.",
-    },
-    {
-      category: "Independent Ventures",
-      company: "Has Erkek",
-      href: "https://haserkek.com",
-      badges: ["Founder"],
-      location: "Ankara, Turkey",
-      title: "Founder",
-      logoUrl: "https://www.google.com/s2/favicons?domain=haserkek.com&sz=128",
-      start: "2025",
-      end: "2026",
-      description:
-        "Founded and managed an e-commerce business focused on men’s watches, overseeing technical systems, digital marketing, and day-to-day operations.",
     },
     {
       category: "Independent Ventures",
@@ -424,5 +460,10 @@ export const DATA = {
     },
   ],
   hackathons: [],
-  
+  security: {
+    status: "building AI systems for cyber security",
+    focus: ["ai-for-security", "vulnerability-research", "threat-intel", "llm-security"],
+    cves: [] as SecurityCve[],
+    certifications: [] as SecurityCertification[],
+  },
 };

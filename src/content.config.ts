@@ -35,4 +35,12 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+const cves = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: "./src/content/cves" }),
+  schema: z.object({
+    summary: z.string(),
+    updatedAt: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, projects, cves };

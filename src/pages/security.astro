@@ -1,0 +1,10 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import SecurityPage from "@/components/SecurityPage";
+import { DATA } from "@/data/resume";
+---
+
+<Layout title="Security" description={DATA.sections.security.text}>
+  <SecurityPage client:only="react" />
+</Layout>

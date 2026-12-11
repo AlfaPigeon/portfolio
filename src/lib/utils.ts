@@ -15,7 +15,8 @@ export function withBasePath(path = "") {
 export function formatDate(date: string) {
   let currentDate = new Date().getTime();
   if (!date.includes("T")) {
-    date = `${date}T00:00:00`;
+    // Date-only values are calendar dates; parse them as UTC to match the UTC formatting below.
+    date = `${date}T00:00:00Z`;
   }
   let targetDate = new Date(date).getTime();
   let timeDifference = Math.abs(currentDate - targetDate);
@@ -42,4 +43,9 @@ export function formatDate(date: string) {
     const yearsAgo = Math.floor(daysAgo / 365);
     return `${fullDate} (${yearsAgo}y ago)`;
   }
+}
+
+/** URL slug and write-up file name for a CVE, e.g. "CVE-2026-1234" -> "cve-2026-1234". */
+export function cveSlug(id: string) {
+  return id.toLowerCase();
 }

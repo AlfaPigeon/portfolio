@@ -1,0 +1,140 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import { CveCard } from "@/components/section/security-section";
+import { DATA } from "@/data/resume";
+import { cveSlug, withBasePath } from "@/lib/utils";
+import { mdxComponents } from "@/mdx-components";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+export async function getStaticPaths() {
+  const writeups = await getCollection("cves");
+  const cves = DATA.security.cves;
+
+  return cves.map((cve, index) => ({
+    params: { slug: cveSlug(cve.id) },
+    props: {
+      cve,
+      writeup: writeups.find((entry) => entry.id === cveSlug(cve.id)) ?? null,
+      previousCve: index > 0 ? cves[index - 1] : null,
+      nextCve: index < cves.length - 1 ? cves[index + 1] : null,
+    },
+  }));
+}
+
+const { cve, writeup, previousCve, nextCve } = Astro.props;
+const slug = cveSlug(cve.id);
+const rendered = writeup ? await render(writeup) : null;
+const Content = rendered?.Content;
+const tableOfContents = (rendered?.headings ?? []).filter(({ depth }) => depth >= 2 && depth <= 3);
+const description = writeup?.data.summary ?? `${cve.id}: ${cve.title}`;
+---
+
+<Layout
+  title={`${cve.id}: ${cve.title}`}
+  description={description}
+  canonicalURL={`${DATA.url}/security/${slug}`}
+  wide
+>
+  <section id="cve">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <a
+        href={withBasePath("security")}
+        class="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 group"
+        aria-label="Back to Security"
+      >
+        <ChevronLeft className="size-3 group-hover:-translate-x-px transition-transform" />
+        Back to Security
+      </a>
+      <span class="font-mono text-xs text-muted-foreground">
+        <span class="text-emerald-600 dark:text-emerald-400">❯</span> cat ~/security/{slug}.md
+      </span>
+    </div>
+
+    <CveCard cve={cve} variant="page" />
+
+    {writeup?.data.updatedAt && (
+      <p class="mt-3 font-mono text-xs text-muted-foreground">Updated {writeup.data.updatedAt}</p>
+    )}
+
+    <div class="my-8 flex w-full items-center">
+      <div
+        class="flex-1 h-px bg-border"
+        style="mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);"
+      >
+      </div>
+    </div>
+
+    {
+      Content ? (
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-12 lg:items-start">
+          <article class="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+            <Content components={mdxComponents} />
+          </article>
+
+          {tableOfContents.length > 0 && (
+            <aside class="hidden lg:block sticky top-8" aria-label="Table of contents">
+              <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground">On this page</p>
+              <nav>
+                <ol class="m-0 list-none space-y-2 border-l border-border pl-4 text-sm">
+                  {tableOfContents.map((heading) => (
+                    <li class={heading.depth > 2 ? "pl-3" : undefined}>
+                      <a
+                        href={`#${heading.slug}`}
+                        class="text-muted-foreground no-underline hover:text-foreground transition-colors"
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </aside>
+          )}
+        </div>
+      ) : (
+        <div class="rounded-xl border border-dashed p-8 text-center font-mono text-sm text-muted-foreground">
+          <span class="text-emerald-600 dark:text-emerald-400">❯</span> write-up in progress, check back soon.
+        </div>
+      )
+    }
+
+    {
+      (previousCve || nextCve) && (
+        <nav class="mt-12 pt-8 max-w-2xl">
+          <div class="flex flex-col sm:flex-row justify-between gap-4">
+            {previousCve ? (
+              <a
+                href={withBasePath(`security/${cveSlug(previousCve.id)}`)}
+                class="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors"
+              >
+                <span class="flex items-center gap-1 text-xs text-muted-foreground">
+                  <ChevronLeft className="size-3" />
+                  {previousCve.id}
+                </span>
+                <span class="text-sm font-medium wrap-break-word">{previousCve.title}</span>
+              </a>
+            ) : (
+              <div class="hidden sm:block flex-1" />
+            )}
+            {nextCve ? (
+              <a
+                href={withBasePath(`security/${cveSlug(nextCve.id)}`)}
+                class="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors text-right"
+              >
+                <span class="flex items-center justify-end gap-1 text-xs text-muted-foreground">
+                  {nextCve.id}
+                  <ChevronRight className="size-3" />
+                </span>
+                <span class="text-sm font-medium wrap-break-word">{nextCve.title}</span>
+              </a>
+            ) : (
+              <div class="hidden sm:block flex-1" />
+            )}
+          </div>
+        </nav>
+      )
+    }
+  </section>
+</Layout>

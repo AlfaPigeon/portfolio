@@ -1,4 +1,5 @@
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { Button } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 
 export default function ContactSection() {
@@ -25,6 +26,24 @@ export default function ContactSection() {
         <p className="mx-auto max-w-lg text-muted-foreground text-balance">
           {DATA.sections.contact.text}
         </p>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {Object.entries(DATA.contact.social).map(([key, social]) => {
+            const isExternal = social.url.startsWith("http");
+            const Icon = social.icon;
+            return (
+              <Button key={key} asChild variant="outline" size="sm" className="rounded-full gap-2">
+                <a
+                  href={social.url}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                >
+                  <Icon className="size-4" />
+                  {social.name}
+                </a>
+              </Button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
