@@ -72,7 +72,7 @@ export const DATA = {
       enabled: true,
       label: "~/security",
       heading: "Breaking things, responsibly",
-      text: "Building AI that hunts vulnerabilities, and disclosing what I find to the people who can fix it.",
+      text: "Disclosing what I find to the people who can fix it.",
     },
     experience: {
       enabled: true,
@@ -178,7 +178,7 @@ export const DATA = {
       href: "https://elfcan.com",
       badges: ["AI Architecture"],
       location: "Ankara, Turkey",
-      title: "Lead AI & Software Architect",
+      title: "AI Engineer & Software Architect",
       logoUrl: withBasePath("logos/ElfcanTechLogo.png"),
       start: "2025",
       end: "2026",
@@ -191,12 +191,12 @@ export const DATA = {
       href: "https://www.linkedin.com",
       badges: ["PsyStorm Games", "Game Dev"],
       location: "Ankara, Turkey",
-      title: "Project Lead & Senior Game Developer",
+      title: "AI Engineer & Game Developer",
       logoUrl: withBasePath("logos/CerebrumTechnologiesLogo.avif"),
       start: "2022",
       end: "2024",
       description:
-        "Founded and led the internal PsyStorm Games studio, built mid-core casual adventure games, mentored developers, and managed product and marketing experiments.",
+        "I helped with cereAI and developed and integrated Enterprise AI systems.",
     },
     {
       category: "Independent Ventures",

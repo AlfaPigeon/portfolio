@@ -1,1 +1,0 @@
-import{j as e}from"./utils.p6_BUqRa.js";import{B as r}from"./blur-fade.DpCnPI5b.js";import{S as i}from"./security-section.CXMO8JVk.js";function o(){return e.jsx("main",{className:"min-h-dvh flex flex-col gap-14 relative",children:e.jsx("section",{id:"security",children:e.jsx(r,{delay:.04,children:e.jsx(i,{})})})})}export{o as default};
